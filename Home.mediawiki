@@ -1,0 +1,24 @@
+==Inleiding==
+Bij de aanschaf van [http://www.tp-link.com/us/download/EAP245.html#Controller_Software TP-Link EAP245] access points zit gratis controller software die zowel op Windows als op Linux te installeren is. Helaas zijn alleen de Linux binaries alleen voor x86/amd64 cpu's gecompileerd en niet voor voor ARM cpu's. Dit is een handleiding gebaseerd op [https://medium.com/@arthurgay/eap-controller-software-on-a-raspberry-pi-9e93ecd1672e dit] artikel.
+
+==Benodigdheden==
+*Raspberry Pi 3b
+*[http://www.tp-link.com/us/download/EAP245.html#Controller_Software TP-Link EAP Controller] software
+*[https://www.raspberrypi.org/downloads/raspbian/ Raspbian Lite] huidige versie 9.3/Stretch
+*'''<big>Er mag geen andere WLC actief zijn.</big>''' (Anders start tpeap niet)
+
+==Software installatie==
+Om de x86 software te vervangen, want de TP-Link is inclusief alle benodigdheden zoals MongoDB en Java, installeren we eerst de ARM varianten.
+
+*Installeer de benodigde pakketten
+ sudo apt install mongodb openjdk-8-jre-headless
+ # Uitschakelen automatische start MongoDB
+ sudo systemd stop mongodb.service
+ sudo systemd disable mongodb.service</syntaxhighlight>
+
+*Download de software
+ git clone https://github.com/OpenAai/EAPcontroller
+ cd EAPController
+
+* Installeer de software
+ sudo ./install.sh
